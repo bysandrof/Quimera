@@ -1,0 +1,322 @@
+---
+import { t, type Lang } from '../i18n/translations';
+
+const { lang = 'es' }: { lang?: Lang } = Astro.props;
+---
+
+<header id="main-header">
+  <div class="container header-container">
+    <!-- Inlined SVG Logo of Quimera -->
+    <a href={lang === 'es' ? '/' : '/en/'} class="logo-area" aria-label={t(lang, 'header.logo.aria')}>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530.69 776.86" class="quimera-logo-svg">
+        <g id="Capa_2">
+          <g>
+            <path d="M105.12,648.08h274.95V159.47H105.12v488.61ZM123.68,176.58h237.82v454.39H123.68V176.58Z" fill="#1448ef"/>
+            <path d="M189.19,316.63l-9.99,18.6h53.77v-19.15h-21.62c21.48-5.47,37.35-24.9,37.35-48.16,0-27.36-22.3-49.66-49.66-49.66s-49.66,22.3-49.66,49.66c0,24.08,17.1,44.19,39.81,48.7ZM177.43,246.31c5.75-5.74,13.4-8.89,21.62-8.89s15.87,3.15,21.62,8.89c5.74,5.75,8.89,13.4,8.89,21.62s-3.15,15.87-8.89,21.62c-5.75,5.75-13.4,8.89-21.62,8.89s-15.87-3.15-21.62-8.89c-5.75-5.75-8.89-13.4-8.89-21.62s3.15-15.87,8.89-21.62Z" fill="#1448ef"/>
+            <path d="M272.77,308.27c3.08,2.78,6.7,5.01,10.78,6.63,4.08,1.62,8.52,2.45,13.19,2.45s9.25-.82,13.38-2.44c4.11-1.61,7.77-3.84,10.9-6.62,3.16-2.8,5.67-6.15,7.47-9.94,1.83-3.83,2.75-8.01,2.75-12.44v-61.01h-18.6v61.01c0,1.95-.38,3.72-1.17,5.42-.8,1.72-1.92,3.25-3.33,4.57-1.42,1.32-3.12,2.38-5.03,3.13-3.75,1.48-8.46,1.54-12.36,0-1.9-.74-3.56-1.79-4.94-3.1-1.38-1.32-2.49-2.87-3.29-4.59-.79-1.7-1.17-3.47-1.17-5.42v-61.01h-18.59v61.01c0,4.42.9,8.59,2.67,12.41,1.77,3.8,4.24,7.14,7.34,9.95Z" fill="#1448ef"/>
+            <polygon points="247.4 450.91 247.4 360.2 239.64 360.2 200.63 393.7 161.49 360.2 153.85 360.2 153.85 450.91 174.42 450.91 174.42 397.45 200.63 419.95 226.84 397.45 226.84 450.91 247.4 450.91" fill="#1448ef"/>
+            <polygon points="289.43 418.76 326.24 418.76 326.24 401.7 289.43 401.7 289.43 377.26 330.34 377.26 330.34 359.84 270.71 359.84 270.71 452.04 331.24 452.04 331.24 434.38 289.43 434.38 289.43 418.76" fill="#1448ef"/>
+            <path d="M217.72,549.54c2.54-3.09,4.48-6.61,5.77-10.47l.11-.48c.04-.3.16-.82.49-1.67l.18-.45v-.55c.15-.52.26-1.03.31-1.53.04-.37.09-.76.16-1.17l.04-.49c.08-.55.13-1.1.13-1.64v-3.34c0-.54-.04-1.09-.13-1.64l-.04-.37c-.07-.4-.12-.8-.16-1.2-.05-.54-.15-1.05-.31-1.54v-.67l-.21-.49c-.11-.26-.2-.49-.26-.73-.07-.28-.15-.59-.22-.93l-.07-.26c-2.58-7.89-7.67-14.11-15.16-18.5-2.99-1.69-6.32-3.03-9.89-4-3.59-.97-7.46-1.46-11.5-1.46h-33.09v92.8h18.86v-25.88h14.24c1.27,0,2.46-.04,3.53-.13.49-.03.99-.08,1.48-.14l14.37,26.15h20.33l-17.42-31.89c3.29-2.03,6.13-4.49,8.47-7.34ZM205.54,529.37c0,2.18-.44,4.31-1.33,6.33-.91,2.07-2.13,3.94-3.63,5.56-1.48,1.59-3.27,2.89-5.31,3.86-1.99.95-4.24,1.43-6.66,1.43h-15.77v-34.23h15.77c2.43,0,4.67.48,6.66,1.43,2.05.97,3.85,2.26,5.34,3.82,1.49,1.57,2.7,3.42,3.6,5.52.89,2.06,1.33,4.18,1.33,6.29Z" fill="#1448ef"/>
+            <path d="M245.93,588.64h19.6l2.95-6.92h39.55l2.82,6.92h19.63l-42.28-96.38-42.27,96.38ZM301.15,565.38h-25.89l12.94-30.87,12.95,30.87Z" fill="#1448ef"/>
+            <path d="M417.21,160.03c1.12-1.08,2.03-2.37,2.71-3.88.64-1.46.96-3.05.96-4.74s-.33-3.22-.96-4.69c-.68-1.5-1.58-2.8-2.71-3.87-1.32-1.2-2.67-2.06-4.03-2.61-1.61-.66-3.25-.98-4.93-.98s-3.33.33-4.93.98c-1.36.54-2.71,1.41-4.03,2.61-1.12,1.08-2.03,2.37-2.71,3.87-.56,1.35-.88,2.82-.96,4.4h6.92c.08-1.47.67-2.7,1.77-3.7,1.11-1,2.42-1.51,3.94-1.51,1.6,0,2.96.54,4.06,1.62,1.1,1.08,1.65,2.37,1.65,3.88,0,1.43-.52,2.7-1.57,3.82-1.04,1.12-2.22,1.68-3.55,1.68h-4.87v6.66h4.57c1.49,0,2.76.55,3.82,1.65,1.07,1.1,1.6,2.4,1.6,3.9s-.55,2.84-1.65,3.91c-1.11,1.06-2.46,1.59-4.06,1.59s-2.83-.49-3.94-1.47c-1.1-.99-1.7-2.21-1.77-3.68h-6.92c.08,1.58.4,3.05.96,4.4.64,1.43,1.54,2.72,2.71,3.87,1.2,1.12,2.54,1.99,4.03,2.61,1.52.62,3.17.92,4.93.92s3.41-.31,4.93-.92c1.48-.62,2.83-1.49,4.03-2.61,1.16-1.15,2.07-2.45,2.71-3.87.64-1.47.96-3.05.96-4.75s-.33-3.28-.96-4.74c-.64-1.43-1.62-2.76-2.95-3.99-.08-.04-.18-.12-.3-.23.04-.04.09-.08.15-.12.06-.03.11-.07.15-.11Z" fill="#1448ef"/>
+            <path d="M449.34,159.8c-1.24-1.12-2.69-2-4.33-2.66-1.44-.54-2.89-.87-4.33-.99l8.61-16.26h-9.63l-12.7,23.9c-.72,1.55-1.08,3.18-1.08,4.92s.36,3.36,1.08,4.86c.8,1.62,1.78,2.95,2.95,3.99,1.32,1.2,2.79,2.1,4.39,2.72,1.73.66,3.51.98,5.36.98s3.55-.33,5.35-.98c1.6-.62,3.05-1.52,4.33-2.72,1.28-1.12,2.27-2.45,2.95-3.99.72-1.5,1.08-3.13,1.08-4.86s-.36-3.37-1.08-4.92c-.64-1.43-1.62-2.76-2.95-3.99ZM443.51,173.02c-1.04,1.14-2.33,1.71-3.85,1.71s-2.82-.57-3.88-1.71c-1.06-1.14-1.59-2.53-1.59-4.2s.53-3.06,1.59-4.19c1.06-1.14,2.35-1.71,3.88-1.71s2.81.57,3.85,1.71c1.04,1.14,1.56,2.54,1.56,4.19s-.52,3.06-1.56,4.2Z" fill="#1448ef"/>
+            <path d="M487.61,145.42c-3.29-4.11-7.24-6.16-11.85-6.16s-8.57,2.06-11.86,6.16c-3.29,4.11-4.93,9.05-4.93,14.84s1.63,10.78,4.9,14.87c3.27,4.09,7.23,6.13,11.88,6.13s8.61-2.04,11.88-6.13c3.27-4.09,4.9-9.04,4.9-14.87s-1.64-10.73-4.93-14.84ZM483.22,165.93c-.52,1.62-1.28,3.05-2.28,4.28-1.53,1.97-3.25,2.95-5.18,2.95s-3.57-.98-5.18-2.95c-1-1.23-1.76-2.66-2.28-4.28-.6-1.73-.9-3.63-.9-5.67s.3-3.86.9-5.67c.6-1.7,1.36-3.1,2.28-4.22,1.65-2.01,3.37-3.01,5.18-3.01,1.92,0,3.65,1,5.18,3.01.92,1.12,1.68,2.52,2.28,4.22.6,1.81.9,3.7.9,5.67s-.3,3.94-.9,5.67Z" fill="#1448ef"/>
+            <circle cx="321.74" cy="204.87" r="11.54" fill="#1448ef"/>
+          </g>
+        </g>
+      </svg>
+    </a>
+    
+    <!-- Main Nav Links -->
+    <nav class="nav-links" id="nav-links">
+      <a href="#servicios" class="nav-link" data-nav>{t(lang, 'header.nav.servicios')}</a>
+      <a href="#industrias" class="nav-link" data-nav>{t(lang, 'header.nav.industrias')}</a>
+      <a href="#portfolio-final" class="nav-link" data-nav>{t(lang, 'header.nav.portafolio')}</a>
+      <a href="#vision" class="nav-link" data-nav>{t(lang, 'header.nav.nosotros')}</a>
+      <a href="#blog" class="nav-link" data-nav>{t(lang, 'header.nav.blog')}</a>
+      <a href="#contacto" class="nav-link" data-nav>{t(lang, 'header.nav.contacto')}</a>
+    </nav>
+    
+    <!-- Right Header Actions -->
+    <div class="header-actions">
+      <!-- Language Pill Selection -->
+      <div class="lang-selector">
+        <a href="/" class={`lang-pill${lang === 'es' ? ' active' : ''}`}>ES</a>
+        <span class="lang-divider">|</span>
+        <a href="/en/" class={`lang-pill${lang === 'en' ? ' active' : ''}`}>EN</a>
+      </div>
+      <!-- Primary Call-to-action Red Button -->
+      <a href="#agendar" class="btn btn-red glow-effect">{t(lang, 'header.cta')}</a>
+      <!-- Hamburger Button -->
+      <button class="hamburger-btn" id="hamburger-btn" aria-label={t(lang, 'header.hamburger.aria')} aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.getElementById('hamburger-btn');
+    const nav = document.getElementById('nav-links');
+    if (!hamburger || !nav) return;
+
+    function toggleMenu() {
+      const isOpen = nav!.classList.toggle('open');
+      hamburger!.classList.toggle('open');
+      hamburger!.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      document.body.classList.toggle('no-scroll', isOpen);
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+
+    // Close menu on nav link click
+    nav.querySelectorAll('[data-nav]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (nav.classList.contains('open')) toggleMenu();
+      });
+    });
+
+    // Close menu on overlay click
+    nav.addEventListener('click', (e) => {
+      if (e.target === nav && nav.classList.contains('open')) toggleMenu();
+    });
+  });
+</script>
+
+<style>
+  #main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    background-color: #ffffff;
+    border-bottom: 1px solid rgba(20, 72, 239, 0.08);
+  }
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    height: 100px;
+    width: auto;
+  }
+  .quimera-logo-svg {
+    height: 80px;
+    width: auto;
+    display: block;
+    transition: transform var(--transition-fast);
+  }
+  .quimera-logo-svg:hover {
+    transform: scale(1.03);
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    align-items: center;
+  }
+  .nav-link {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-blue);
+    position: relative;
+    padding: 0.5rem 0;
+    transition: opacity var(--transition-fast);
+  }
+  .nav-link:hover {
+    opacity: 0.8;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-blue);
+    transition: width var(--transition-fast);
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  /* Language Pill */
+  .lang-selector {
+    display: flex;
+    align-items: center;
+    background: rgba(20, 72, 239, 0.08);
+    border: 1px solid rgba(20, 72, 239, 0.15);
+    border-radius: 100px;
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .lang-pill {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-blue);
+    padding: 4px 10px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+  .lang-pill.active {
+    background: var(--color-blue);
+    color: var(--text-white);
+  }
+  .lang-divider {
+    font-size: 0.75rem;
+    color: rgba(20, 72, 239, 0.3);
+    user-select: none;
+  }
+
+  /* Primary button adjustments */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: transform var(--transition-fast), filter var(--transition-fast);
+  }
+  .btn:hover {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-red {
+    background-color: var(--color-red);
+    color: var(--text-white);
+    padding: 0.75rem 1.6rem;
+    font-size: 0.85rem;
+  }
+
+  /* Hamburger Button */
+  .hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(20, 72, 239, 0.08);
+    border: 1px solid rgba(20, 72, 239, 0.15);
+    border-radius: 50%;
+    cursor: pointer;
+    gap: 5px;
+    padding: 0;
+    touch-action: manipulation;
+  }
+
+  .hamburger-line {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: var(--color-blue);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .hamburger-btn.open .hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .hamburger-btn.open .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger-btn.open .hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Mobile nav overlay */
+  @media (max-width: 768px) {
+    .nav-links {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 200;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-links.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-links .nav-link {
+      font-size: 1.5rem;
+      color: #ffffff;
+      padding: 0.75rem 0;
+    }
+
+    .nav-links .nav-link::after {
+      background-color: #ffffff;
+    }
+
+    .hamburger-btn {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #main-header {
+      height: 70px;
+    }
+
+    .quimera-logo-svg {
+      height: 55px;
+    }
+
+    .header-actions {
+      gap: 0.75rem;
+    }
+
+    .btn-red {
+      padding: 0.6rem 1rem;
+      font-size: 0.75rem;
+    }
+
+    .lang-selector {
+      padding: 2px 6px;
+    }
+
+    .lang-pill {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+    }
+  }
+</style>

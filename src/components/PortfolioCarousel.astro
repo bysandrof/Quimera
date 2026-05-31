@@ -1,0 +1,458 @@
+---
+import { Image } from 'astro:assets';
+import { t, getProjectTitles, type Lang } from '../i18n/translations';
+
+const { lang = 'es' }: { lang?: Lang } = Astro.props;
+
+import fondoBg from '../assets/images/fondo05.jpg';
+
+import proj1 from '../assets/portfolio/project-1.png';
+import proj2 from '../assets/portfolio/project-2.png';
+import proj3 from '../assets/portfolio/project-3.png';
+import proj4 from '../assets/portfolio/project-4.png';
+import proj5 from '../assets/portfolio/project-5.png';
+import proj6 from '../assets/portfolio/project-6.png';
+import proj7 from '../assets/portfolio/project-7.png';
+import proj8 from '../assets/portfolio/project-8.png';
+import proj9 from '../assets/portfolio/project-9.png';
+import proj10 from '../assets/portfolio/project-10.png';
+import proj11 from '../assets/portfolio/project-11.png';
+import proj12 from '../assets/portfolio/project-12.png';
+import proj13 from '../assets/portfolio/project-13.png';
+
+const images = [proj1, proj2, proj3, proj4, proj5, proj6, proj7, proj8, proj9, proj10, proj11, proj12, proj13];
+const projectData = getProjectTitles(lang);
+
+const projects = projectData.map((p, i) => ({ ...p, img: images[i] }));
+---
+
+<section id="portfolio-final" class="portfolio-final-section">
+  <div class="portfolio-bg" aria-hidden="true"></div>
+  <div class="portfolio-geometric-lines" aria-hidden="true"></div>
+
+  <div class="container portfolio-content">
+      <div class="portfolio-header">
+        <span class="star-icon" aria-hidden="true">✦</span>
+        <h2 class="portfolio-title">{t(lang, 'portfolio.title')}</h2>
+        <span class="star-icon" aria-hidden="true">✦</span>
+      </div>
+
+      <div class="portfolio-description">
+        <h3 class="portfolio-subtitle">
+          {t(lang, 'portfolio.subtitle.line1')}<br />
+          {t(lang, 'portfolio.subtitle.line2')}
+        </h3>
+        <p class="portfolio-text">
+          {t(lang, 'portfolio.description.line1')}<br />
+          {t(lang, 'portfolio.description.line2')}<br />
+          {t(lang, 'portfolio.description.line3')}<br />
+          {t(lang, 'portfolio.description.line4')}<br />
+        </p>
+      </div>
+
+      <div class="portfolio-grid" id="portfolio-grid">
+        {projects.map((project, i) => (
+          <div class={`portfolio-card ${i === 0 || i === 4 || i === 8 ? 'card-wide' : ''}`} data-index={project.id} data-title={project.title}>
+            <Image
+              src={project.img}
+              alt={project.title}
+              class="portfolio-card-img"
+              width={400}
+              height={267}
+              format="webp"
+            />
+            <div class="card-overlay">
+              <span class="overlay-btn">{t(lang, 'portfolio.overlay.btn')}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.portfolio-card');
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        const isTouch = window.matchMedia('(hover: none)').matches;
+        if (!isTouch) return;
+        cards.forEach((c) => c.classList.remove('show-overlay'));
+        card.classList.toggle('show-overlay');
+      });
+    });
+
+    document.addEventListener('click', (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest('.portfolio-card')) {
+        cards.forEach((c) => c.classList.remove('show-overlay'));
+      }
+    });
+
+    const section = document.querySelector<HTMLElement>('.portfolio-final-section');
+    const geo = document.querySelector<HTMLElement>('.portfolio-geometric-lines');
+    if (!section || !geo) return;
+
+    let rafId: number | null = null;
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+
+    section.addEventListener('mousemove', (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      targetX = (e.clientX - cx) * 0.05;
+      targetY = (e.clientY - cy) * 0.05;
+    });
+
+    function tick() {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      geo!.style.transform = `translate(${currentX}px, ${currentY}px)`;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    tick();
+  });
+</script>
+
+<style>
+  .portfolio-final-section {
+    position: relative;
+    padding: 100px 0 120px 0;
+    overflow: hidden;
+  }
+
+  .portfolio-final-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 900px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.25);
+    z-index: 10;
+  }
+
+  .portfolio-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #1448ef, #2a5cf0, #3b6cf5, #1448ef);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .portfolio-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .portfolio-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(217,222,254,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .portfolio-geometric-lines {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+    will-change: transform;
+  }
+
+  .portfolio-geometric-lines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.12) 40px,
+        rgba(255,255,255,0.12) 42px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.08) 40px,
+        rgba(255,255,255,0.08) 42px
+      );
+    background-size: 84px 84px;
+    animation: geometricShift 40s linear infinite;
+  }
+
+  @keyframes geometricShift {
+    0% { background-position: 0 0; }
+    100% { background-position: 84px 84px; }
+  }
+
+  .portfolio-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  .portfolio-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    position: relative;
+    top: -2rem;
+  }
+
+  .star-icon {
+    font-size: 2rem;
+    color: white;
+    line-height: 1;
+  }
+
+  .portfolio-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: white;
+    text-transform: none;
+    letter-spacing: -0.03em;
+  }
+
+  .portfolio-description {
+    text-align: center;
+    max-width: 600px;
+  }
+
+  .portfolio-subtitle {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: white;
+    text-transform: none;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .portfolio-text {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    grid-auto-flow: dense;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .portfolio-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    height: 210px;
+    border: 2px solid transparent;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, rotate 0.3s ease, transform 0.3s ease;
+    z-index: 1;
+  }
+
+  .card-wide {
+    grid-column: span 2;
+  }
+
+  .portfolio-card:nth-child(3n+1) { rotate: -0.6deg; }
+  .portfolio-card:nth-child(3n+2) { rotate: 0.4deg; }
+  .portfolio-card:nth-child(3n) { rotate: -0.3deg; }
+
+  .portfolio-card:hover {
+    border-color: var(--color-blue);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    rotate: 0deg;
+    transform: scale(1.03);
+    z-index: 20;
+  }
+
+  .portfolio-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .portfolio-card:hover .portfolio-card-img {
+    transform: scale(1.08);
+  }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .portfolio-card:hover .card-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .portfolio-card.show-overlay .card-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .overlay-btn {
+    background-color: var(--color-blue);
+    color: var(--text-white);
+    padding: 0.8rem 2rem;
+    border-radius: 100px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 8px 20px rgba(20, 72, 239, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    pointer-events: none;
+  }
+
+  .portfolio-card:hover .overlay-btn,
+  .portfolio-card.show-overlay .overlay-btn {
+    pointer-events: auto;
+  }
+
+  .overlay-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(20, 72, 239, 0.4);
+  }
+
+  @media (max-width: 1024px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .portfolio-card {
+      height: 170px;
+    }
+
+    .portfolio-title {
+      font-size: 2.8rem;
+    }
+
+    .portfolio-content {
+      gap: 2.5rem;
+    }
+  }
+  @media (max-width: 768px) {
+    .portfolio-grid {
+      gap: 0;
+    }
+  }
+
+
+
+  @media (max-width: 600px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+
+    .portfolio-title {
+      font-size: 2.2rem;
+    }
+
+    .star-icon {
+      font-size: 1.5rem;
+    }
+
+    .portfolio-header {
+      gap: 0.8rem;
+    }
+
+    .portfolio-content {
+      gap: 2rem;
+    }
+
+    .portfolio-subtitle {
+      font-size: 1.4rem;
+    }
+
+    .portfolio-text {
+      font-size: 0.95rem;
+    }
+
+    .portfolio-card {
+      height: 145px;
+    }
+
+    .overlay-btn {
+      font-size: 0.8rem;
+      padding: 0.7rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .portfolio-title {
+      font-size: 1.8rem;
+    }
+
+    .star-icon {
+      font-size: 1.2rem;
+    }
+
+    .portfolio-content {
+      gap: 1.5rem;
+    }
+
+    .portfolio-subtitle {
+      font-size: 1.2rem;
+    }
+
+    .portfolio-text {
+      font-size: 0.9rem;
+    }
+
+    .portfolio-card {
+      height: 120px;
+    }
+  }
+</style>

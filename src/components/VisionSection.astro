@@ -1,0 +1,75 @@
+---
+import { t, type Lang } from '../i18n/translations';
+
+const { lang = 'es' }: { lang?: Lang } = Astro.props;
+---
+<section id="vision" class="vision-section">
+  <div class="container vision-content">
+    <h2 class="vision-heading">
+      {t(lang, 'vision.heading')}
+    </h2>
+    <h3 class="vision-subtitle">{t(lang, 'vision.subtitle')}</h3>
+    <p class="vision-text">
+      {t(lang, 'vision.text')}
+    </p>
+  </div>
+</section>
+
+<style>
+  .vision-section {
+    padding: 100px 0 120px 0;
+    background-color: var(--color-lavender);
+  }
+
+  .vision-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .vision-heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 3.5rem;
+    line-height: 1.1;
+    color: var(--color-blue);
+    text-transform: none;
+    letter-spacing: -0.03em;
+  }
+
+  .vision-subtitle {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-blue);
+    text-transform: none;
+    letter-spacing: -0.02em;
+    margin-top: 1rem;
+  }
+
+  .vision-text {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(20, 72, 239, 0.8);
+    font-weight: 500;
+    max-width: 650px;
+  }
+
+  @media (max-width: 600px) {
+    .vision-section { padding: 60px 0 80px 0; }
+    .vision-heading { font-size: 2.4rem; }
+    .vision-subtitle { font-size: 1.2rem; }
+    .vision-text { font-size: 1rem; }
+  }
+
+  @media (max-width: 480px) {
+    .vision-heading { font-size: 1.8rem; }
+    .vision-subtitle { font-size: 1.1rem; }
+    .vision-text { font-size: 0.9rem; }
+  }
+</style>

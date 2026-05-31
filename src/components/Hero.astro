@@ -1,0 +1,495 @@
+---
+import { t, type Lang } from '../i18n/translations';
+const { lang = 'es' }: { lang?: Lang } = Astro.props;
+---
+
+<section id="hero" class="hero-section">
+  <div class="container hero-grid">
+    <!-- Left Column: Carousel Content -->
+    <div class="hero-carousel-container">
+      <!-- Slide 1 (Active by default) -->
+      <div class="hero-slide active" data-slide="0">
+        <h1 class="hero-title">
+          {t(lang, 'hero.slide1.line1')} <br />
+          {t(lang, 'hero.slide1.line2')} <br />
+          {t(lang, 'hero.slide1.line3')} <br />
+          {t(lang, 'hero.slide1.line4')}
+        </h1>
+        <p class="hero-subtitle">
+          {t(lang, 'hero.slide1.subtitle.start')}<span class="highlight-red">{t(lang, 'hero.slide1.subtitle.end')}</span>
+        </p>
+        <a href="#hazlo-real" class="btn-arrow-link">
+          {t(lang, 'hero.cta')}
+          <span class="custom-arrow">
+            <span class="arrow-line"></span>
+            <span class="arrow-tip"></span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide" data-slide="1">
+        <h1 class="hero-title">
+          {t(lang, 'hero.slide2.line1')} <br />
+          {t(lang, 'hero.slide2.line2')} <br />
+          {t(lang, 'hero.slide2.line3')} <br />
+          {t(lang, 'hero.slide2.line4')}
+        </h1>
+        <p class="hero-subtitle">
+          {t(lang, 'hero.slide2.subtitle.start')}<span class="highlight-red">{t(lang, 'hero.slide2.subtitle.end')}</span>
+        </p>
+        <a href="#hazlo-real" class="btn-arrow-link">
+          {t(lang, 'hero.cta')}
+          <span class="custom-arrow">
+            <span class="arrow-line"></span>
+            <span class="arrow-tip"></span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide" data-slide="2">
+        <h1 class="hero-title">
+          {t(lang, 'hero.slide3.line1')} <br />
+          {t(lang, 'hero.slide3.line2')} <br />
+          {t(lang, 'hero.slide3.line3')} <br />
+          {t(lang, 'hero.slide3.line4')}
+        </h1>
+        <p class="hero-subtitle">
+          {t(lang, 'hero.slide3.subtitle.start')}<span class="highlight-red">{t(lang, 'hero.slide3.subtitle.end')}</span>
+        </p>
+        <a href="#hazlo-real" class="btn-arrow-link">
+          {t(lang, 'hero.cta')}
+          <span class="custom-arrow">
+            <span class="arrow-line"></span>
+            <span class="arrow-tip"></span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Custom Slider Navigation Indicators -->
+      <div class="slider-indicators">
+        <button class="indicator-bar active" data-goto="0" aria-label={`${t(lang, 'hero.slide.aria')} 1`}></button>
+        <button class="indicator-bar" data-goto="1" aria-label={`${t(lang, 'hero.slide.aria')} 2`}></button>
+        <button class="indicator-bar" data-goto="2" aria-label={`${t(lang, 'hero.slide.aria')} 3`}></button>
+      </div>
+    </div>
+
+    <!-- Empty right column to allow visual of the background Keyboard GIF -->
+    <div class="hero-blank-area"></div>
+  </div>
+</section>
+
+<!-- Encapsulated Slider Logic using GSAP -->
+<script>
+  import { gsap } from "gsap";
+
+  function initSlider() {
+    const slides = document.querySelectorAll(".hero-slide");
+    const indicators = document.querySelectorAll(".indicator-bar");
+    let currentIndex = 0;
+    let isAnimating = false;
+    let autoSlideTimer: number | null = null;
+
+    // Set initial styling states safely without layout shifts
+    slides.forEach((slide, index) => {
+      const el = slide as HTMLElement;
+      if (index === 0) {
+        el.style.display = "block";
+        el.style.opacity = "1";
+      } else {
+        el.style.display = "none";
+        el.style.opacity = "0";
+      }
+    });
+
+    // Entrance animation for load
+    const activeSlide = slides[0];
+    if (activeSlide) {
+      const title = activeSlide.querySelector(".hero-title");
+      const subtitle = activeSlide.querySelector(".hero-subtitle");
+      const actionBtn = activeSlide.querySelector(".btn-arrow-link");
+
+      const tlEntrance = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tlEntrance
+        .from(title, {
+          y: 50,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.5,
+        })
+        .from(
+          subtitle,
+          {
+            y: 35,
+            opacity: 0,
+            duration: 0.6,
+          },
+          "-=0.4",
+        )
+        .from(
+          actionBtn,
+          {
+            x: -30,
+            opacity: 0,
+            duration: 0.6,
+          },
+          "-=0.3",
+        )
+        .from(
+          ".slider-indicators",
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.5,
+          },
+          "-=0.2",
+        );
+    }
+
+    function changeSlide(nextIndex: number) {
+      if (nextIndex === currentIndex || isAnimating) return;
+      isAnimating = true;
+
+      const currentSlide = slides[currentIndex] as HTMLElement;
+      const nextSlide = slides[nextIndex] as HTMLElement;
+
+      resetTimer();
+
+      // Update indicator bars
+      indicators[currentIndex].classList.remove("active");
+      indicators[nextIndex].classList.add("active");
+
+      const currentTitle = currentSlide.querySelector(".hero-title");
+      const currentSubtitle = currentSlide.querySelector(".hero-subtitle");
+      const currentLink = currentSlide.querySelector(".btn-arrow-link");
+
+      const nextTitle = nextSlide.querySelector(".hero-title");
+      const nextSubtitle = nextSlide.querySelector(".hero-subtitle");
+      const nextLink = nextSlide.querySelector(".btn-arrow-link");
+
+      const tlOut = gsap.timeline({
+        onComplete: () => {
+          currentSlide.classList.remove("active");
+          currentSlide.style.display = "none";
+          currentSlide.style.opacity = "0";
+
+          nextSlide.style.display = "block";
+          nextSlide.style.opacity = "1";
+          nextSlide.classList.add("active");
+
+          const tlIn = gsap.timeline({
+            onComplete: () => {
+              currentIndex = nextIndex;
+              isAnimating = false;
+              startTimer();
+            },
+          });
+
+          tlIn
+            .fromTo(
+              nextTitle,
+              { y: 30, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+            )
+            .fromTo(
+              nextSubtitle,
+              { y: 20, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+              "-=0.4",
+            )
+            .fromTo(
+              nextLink,
+              { x: -20, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+              "-=0.3",
+            );
+        },
+      });
+
+      tlOut
+        .to(currentTitle, {
+          y: -30,
+          opacity: 0,
+          duration: 0.35,
+          ease: "power2.in",
+        })
+        .to(
+          currentSubtitle,
+          { y: -15, opacity: 0, duration: 0.25, ease: "power2.in" },
+          "-=0.25",
+        )
+        .to(
+          currentLink,
+          { x: 20, opacity: 0, duration: 0.25, ease: "power2.in" },
+          "-=0.2",
+        );
+    }
+
+    function startTimer() {
+      resetTimer();
+      autoSlideTimer = setTimeout(() => {
+        const next = (currentIndex + 1) % slides.length;
+        changeSlide(next);
+      }, 6000);
+    }
+
+    function resetTimer() {
+      if (autoSlideTimer) {
+        clearTimeout(autoSlideTimer);
+      }
+    }
+
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener("click", () => {
+        changeSlide(index);
+      });
+    });
+
+    startTimer();
+  }
+
+  // Trigger initialization immediately since module loading is deferred
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSlider);
+  } else {
+    initSlider();
+  }
+</script>
+
+<style>
+  .hero-section {
+    position: relative;
+    height: 640px; /* Altura de banner de escritorio de alto impacto (no 100vh para evitar escalado gigante) */
+    background-color: #d9dbfa;
+    background-image: url("/hero/banner-desktop.gif");
+    background-repeat: no-repeat;
+    background-position: right -162px center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding-top: 100px; /* Alineado perfectamente debajo del nav bar */
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    width: 100%;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-carousel-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    max-width: 580px; /* Límite estricto de ancho del copy para evitar solapamientos con el teclado */
+    z-index: 20;
+  }
+
+  .hero-blank-area {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-slide {
+    display: none;
+    opacity: 0;
+  }
+  .hero-slide.active {
+    display: block;
+    opacity: 1;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 3.8rem;
+    line-height: 1.05;
+    color: var(--color-blue);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: var(--color-blue);
+    margin-bottom: 2.5rem;
+  }
+
+  .highlight-red {
+    color: var(--color-red);
+    font-weight: 700;
+  }
+
+  .btn-arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-blue);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(20, 72, 239, 0.15);
+    padding: 0.9rem 2.2rem;
+    border-radius: 100px;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+    width: fit-content;
+  }
+
+  .btn-arrow-link:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: var(--color-blue);
+  }
+
+  /* Custom long arrow animated with pure CSS */
+  .custom-arrow {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    width: 48px;
+    height: 12px;
+    overflow: visible;
+  }
+  .arrow-line {
+    height: 2px;
+    background-color: var(--color-blue);
+    width: 100%;
+    display: inline-block;
+    transition: transform var(--transition-fast);
+  }
+  .arrow-tip {
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--color-blue);
+    border-right: 2px solid var(--color-blue);
+    transform: rotate(45deg);
+    position: absolute;
+    right: 0;
+    transition: transform var(--transition-fast);
+  }
+  .btn-arrow-link:hover .arrow-line {
+    transform: scaleX(1.15);
+    transform-origin: left;
+  }
+  .btn-arrow-link:hover .arrow-tip {
+    transform: translate(6px, 0) rotate(45deg);
+  }
+
+  /* Indicators styling (Line + Dots) - MOVED UP FOR HIGH VISIBILITY */
+  .slider-indicators {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1.8rem; /* Reducido de 4rem a 1.8rem para subir los clickables bajo el botón */
+  }
+
+  .indicator-bar {
+    height: 6px;
+    width: 6px;
+    background-color: rgba(20, 72, 239, 0.35);
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition:
+      width 0.4s var(--ease-smooth),
+      background-color 0.4s var(--ease-smooth);
+  }
+
+  .indicator-bar.active {
+    width: 40px;
+    background-color: var(--color-blue);
+  }
+
+  @media (max-width: 1024px) {
+    .hero-section {
+      height: 520px;
+      background-size: cover;
+    }
+    .hero-title {
+      font-size: 2.8rem;
+    }
+    .hero-carousel-container {
+      max-width: 480px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-section {
+      background-image: url("/hero/banner-mobile.gif");
+      background-size: auto 100%;
+      background-position: right -40px bottom 0;
+      background-repeat: no-repeat;
+      height: auto;
+      min-height: 80vh;
+      padding-top: 110px;
+      padding-bottom: 10px;
+      align-items: flex-start;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .hero-carousel-container {
+      max-width: 100%;
+      align-items: center;
+    }
+    .hero-slide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: 2rem;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+    }
+    .btn-arrow-link {
+      font-size: 1rem;
+      padding: 0.7rem 1.6rem;
+      gap: 1rem;
+    }
+    .custom-arrow {
+      width: 36px;
+      height: 10px;
+    }
+    .slider-indicators {
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .hero-title {
+      font-size: 1.7rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+    }
+
+    .btn-arrow-link {
+      font-size: 0.9rem;
+      padding: 0.6rem 1.2rem;
+    }
+
+    .hero-section {
+      padding-bottom: 10px;
+    }
+  }
+
+  .indicator-bar {
+    touch-action: manipulation;
+  }
+</style>

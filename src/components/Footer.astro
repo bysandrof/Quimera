@@ -1,0 +1,22 @@
+---
+import { t, type Lang } from '../i18n/translations';
+
+const { lang = 'es' }: { lang?: Lang } = Astro.props;
+---
+
+<footer class="main-footer">
+  <div class="container">
+    <p>© {new Date().getFullYear()} QUIMERA. {t(lang, 'footer.copyright')}</p>
+  </div>
+</footer>
+
+<style>
+  .main-footer {
+    background-color: #fafaff;
+    padding: 2.5rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(20, 72, 239, 0.05);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+</style>

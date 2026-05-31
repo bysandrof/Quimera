@@ -1,0 +1,308 @@
+---
+import { t, type Lang } from '../i18n/translations';
+
+const { lang = 'es' }: { lang?: Lang } = Astro.props;
+---
+
+<section id="metrics" class="metrics-section">
+  <!-- Subtle brand background vector graphics -->
+  <div class="metrics-bg"></div>
+
+  <div class="metrics-content-container">
+    <!-- Brand Trust Header -->
+    <div class="brands-trust-container">
+      <span class="brands-subheading">{t(lang, 'metrics.subheading')}</span>
+      
+      <!-- Infinite brand ticker carousel -->
+      <div class="brands-ticker-wrapper">
+        <div class="brands-ticker-track">
+          <!-- First set of brand items -->
+          <div class="brand-item bold">Brech Clo</div>
+          <div class="brand-item thin">Premier Dead Sea</div>
+          <div class="brand-item bold">Petite Mascotte</div>
+          <div class="brand-item normal">VPB Perú</div>
+          <div class="brand-item bold">Go Mammut</div>
+          <div class="brand-item thin">Thermomix</div>
+          
+          <!-- Duplicate set to make scrolling infinite and seamless -->
+          <div class="brand-item bold">Brech Clo</div>
+          <div class="brand-item thin">Premier Dead Sea</div>
+          <div class="brand-item bold">Petite Mascotte</div>
+          <div class="brand-item normal">VPB Perú</div>
+          <div class="brand-item bold">Go Mammut</div>
+          <div class="brand-item thin">Thermomix</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Massive Metrics Row -->
+    <div class="container metrics-row-container">
+      <div class="metrics-grid">
+        <!-- Metric 1 -->
+        <div class="metric-card">
+          <span class="metric-number">05+</span>
+          <span class="metric-label">{t(lang, 'metrics.years.label')}</span>
+        </div>
+        <!-- Metric 2 -->
+        <div class="metric-card">
+          <span class="metric-number">17+</span>
+          <span class="metric-label">{t(lang, 'metrics.projects.label')}</span>
+        </div>
+        <!-- Metric 3 -->
+        <div class="metric-card">
+          <span class="metric-number">$50M+</span>
+          <span class="metric-label">{t(lang, 'metrics.value.label')}</span>
+        </div>
+        <!-- Metric 4 -->
+        <div class="metric-card">
+          <span class="metric-number">99%</span>
+          <span class="metric-label">{t(lang, 'metrics.satisfaction.label')}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .metrics-section {
+    position: relative;
+    background-color: var(--color-blue); /* Solid Brand Blue #1448ef */
+    padding: 100px 0 110px 0;
+    overflow: hidden;
+    color: var(--text-white);
+  }
+
+  /* Subtle overlay of the background vector graphics */
+  .metrics-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('../assets/images/fondo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.16; /* 16% opacity to make floating icons soft and elegant */
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .metrics-content-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+    width: 100%;
+  }
+
+  /* Brands Trust Area */
+  .brands-trust-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 2.2rem;
+  }
+
+  .brands-subheading {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em; /* Más espaciado premium */
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* Horizontal brand scrolling ticker */
+  .brands-ticker-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 0.8rem 0;
+  }
+  
+  /* Mask gradient for soft edges on the brand names ticker */
+  .brands-ticker-wrapper::before,
+  .brands-ticker-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    z-index: 15;
+    pointer-events: none;
+  }
+  .brands-ticker-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-blue) 0%, transparent 100%);
+  }
+  .brands-ticker-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-blue) 0%, transparent 100%);
+  }
+
+  .brands-ticker-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 5rem;
+    animation: scrollTicker 30s linear infinite;
+  }
+
+  .brand-item {
+    font-family: var(--font-display);
+    font-size: 3rem; /* Aumentado para un impacto masivo clase mundial */
+    color: var(--text-white);
+    white-space: nowrap;
+    opacity: 0.95;
+    letter-spacing: -0.02em;
+  }
+  
+  .brand-item.bold {
+    font-weight: 900;
+  }
+  
+  .brand-item.normal {
+    font-weight: 700;
+  }
+  
+  .brand-item.thin {
+    font-weight: 400; /* Regular weight, perfect contrast with 900 */
+  }
+
+  @keyframes scrollTicker {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Metrics Grid */
+  .metrics-row-container {
+    width: 100%;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+    width: 100%;
+  }
+
+  .metric-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.4rem;
+    position: relative;
+    padding-bottom: 2rem;
+  }
+
+  /* Subtitle underline matching the screenshot */
+  .metric-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.35); /* Sombra blanca nítida y premium */
+  }
+
+  .metric-number {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 6.2rem; /* Aumentado a 6.2rem para impacto supremo y dot in the zero */
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--text-white);
+  }
+
+  .metric-label {
+    font-family: var(--font-sans);
+    font-size: 0.85rem; /* Un poco más pequeño y elegante */
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5rem 2rem;
+    }
+    .metric-number {
+      font-size: 4.4rem;
+    }
+    .brand-item {
+      font-size: 2rem;
+    }
+    .brands-ticker-track {
+      gap: 3.5rem;
+    }
+    .brands-ticker-wrapper::before,
+    .brands-ticker-wrapper::after {
+      width: 120px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .metrics-section {
+      padding: 70px 0;
+    }
+    .metrics-content-container {
+      gap: 4rem;
+    }
+    .metrics-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .brand-item {
+      font-size: 1.6rem;
+    }
+    .brands-ticker-track {
+      gap: 2rem;
+      animation-duration: 45s;
+    }
+    .brands-ticker-wrapper::before,
+    .brands-ticker-wrapper::after {
+      width: 80px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .metric-number {
+      font-size: 3.2rem;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+    }
+
+    .brands-subheading {
+      font-size: 0.65rem;
+    }
+
+    .brand-item {
+      font-size: 1.3rem;
+    }
+
+    .brands-ticker-track {
+      gap: 1.5rem;
+      animation-duration: 60s;
+    }
+
+    .brands-ticker-wrapper::before,
+    .brands-ticker-wrapper::after {
+      width: 50px;
+    }
+  }
+</style>

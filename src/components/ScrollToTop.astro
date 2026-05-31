@@ -1,0 +1,84 @@
+---
+import { t, type Lang } from '../i18n/translations';
+
+const { lang = 'es' }: { lang?: Lang } = Astro.props;
+---
+
+<button class="scroll-to-top" id="scroll-to-top" aria-label={t(lang, 'scroll.aria')}>
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <path d="M10 17V3M10 3L4 9M10 3L16 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('scroll-to-top');
+    if (!btn) return;
+
+    let visible = false;
+
+    window.addEventListener('scroll', () => {
+      const shouldShow = window.scrollY > 400;
+      if (shouldShow !== visible) {
+        visible = shouldShow;
+        btn.classList.toggle('visible', visible);
+      }
+    }, { passive: true });
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+<style>
+  .scroll-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color-blue);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(20, 72, 239, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    transform: translateY(10px);
+  }
+
+  .scroll-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .scroll-to-top:hover {
+    box-shadow: 0 6px 24px rgba(20, 72, 239, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .scroll-to-top:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 480px) {
+    .scroll-to-top {
+      width: 44px;
+      height: 44px;
+      bottom: 1.5rem;
+      right: 1.5rem;
+    }
+
+    .scroll-to-top svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+</style>

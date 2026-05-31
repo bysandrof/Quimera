@@ -1,0 +1,217 @@
+---
+import { t, type Lang } from '../i18n/translations';
+
+const { lang = 'es' }: { lang?: Lang } = Astro.props;
+---
+
+<section id="trust-strip" class="trust-strip-section">
+  <div class="container trust-container">
+    <!-- Left Brand Text -->
+    <div class="trust-title-area">
+      <h2 class="trust-title">{t(lang, 'trust.title')}</h2>
+    </div>
+    <!-- Right blue cards grid -->
+    <div class="trust-cards-grid">
+      <!-- Card 1 -->
+      <div class="trust-card">
+        <div class="card-number-wrapper">
+          <span class="card-large-number">17+</span>
+        </div>
+        <div class="card-text-wrapper">
+          <span class="card-small-desc" set:html={t(lang, 'trust.proyects')}></span>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="trust-card flex-column">
+        <span class="card-bold-label">{t(lang, 'trust.teams')}</span>
+        <span class="card-normal-desc">{t(lang, 'trust.regions')}</span>
+      </div>
+      <!-- Card 3 -->
+      <div class="trust-card flex-column">
+        <span class="card-bold-label">{t(lang, 'trust.dev')}</span>
+        <span class="card-normal-desc">{t(lang, 'trust.audit')}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Encapsulated Interactive Hover Script -->
+<script>
+  import { gsap } from 'gsap';
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.trust-card');
+    cards.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        gsap.to(card, { 
+          scale: 1.03, 
+          y: -5,
+          boxShadow: '0 12px 30px rgba(20, 72, 239, 0.25)', 
+          duration: 0.3, 
+          ease: 'power2.out' 
+        });
+      });
+      card.addEventListener('mouseleave', () => {
+        gsap.to(card, { 
+          scale: 1, 
+          y: 0,
+          boxShadow: '0 4px 10px rgba(0,0,0,0)',
+          duration: 0.3, 
+          ease: 'power2.out' 
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .trust-strip-section {
+    background-color: var(--bg-primary);
+    padding: 50px 0;
+    border-top: 1px solid rgba(20, 72, 239, 0.08);
+  }
+  
+  .trust-container {
+    display: grid;
+    grid-template-columns: 0.6fr 1.4fr;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .trust-title-area {
+    display: flex;
+    align-items: center;
+  }
+  
+  .trust-title {
+    font-family: var(--font-sans);
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--color-blue);
+    text-transform: none;
+    letter-spacing: -0.01em;
+  }
+  
+  .trust-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  
+  .trust-card {
+    background-color: var(--color-blue);
+    border-radius: 14px;
+    padding: 1.5rem 2rem;
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.2rem;
+    color: var(--text-white);
+    box-shadow: 0 4px 10px rgba(0,0,0,0);
+    transition: transform 0.3s ease;
+  }
+  
+  .flex-column {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+  
+  .card-number-wrapper {
+    display: flex;
+    align-items: center;
+  }
+  
+  .card-large-number {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  
+  .card-text-wrapper {
+    line-height: 1.2;
+  }
+  
+  .card-small-desc {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: inline-block;
+  }
+  
+  .card-bold-label {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+  
+  .card-normal-desc {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 1024px) {
+    .trust-container {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      text-align: center;
+    }
+    .trust-title-area {
+      justify-content: center;
+    }
+    .trust-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .trust-card {
+      min-height: 90px;
+      justify-content: center;
+      text-align: center;
+    }
+    .flex-column {
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .trust-cards-grid {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+    }
+
+    .trust-section {
+      padding: 60px 0;
+    }
+
+    .trust-card {
+      min-height: 80px;
+      padding: 1.2rem 1.2rem;
+    }
+
+    .trust-title {
+      font-size: 1.8rem;
+    }
+
+    .card-large-number {
+      font-size: 2rem;
+    }
+
+    .card-bold-label {
+      font-size: 0.9rem;
+    }
+
+    .card-small-desc,
+    .card-normal-desc {
+      font-size: 0.85rem;
+    }
+  }
+</style>
